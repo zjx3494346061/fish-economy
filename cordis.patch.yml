@@ -1,0 +1,7 @@
+# fish-economy bundle patch —— 薄挂载层（DSH/Cordis 专用）。
+# 这是唯一跟 DSH 绑定的文件；移植到别的平台时整个删掉，照 adapters/README.md 写新适配。
+# index.js 为 DSH 适配层：注册工具、常驻注入、每日结算；挂载即生效。
+- insert:
+    - id: fish-economy
+      name: 'fish-economy'
+      config: {}

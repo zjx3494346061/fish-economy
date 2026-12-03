@@ -1,0 +1,17 @@
+{
+  "id": "example_pack",
+  "name": "示例扩展包（奢侈品）",
+  "version": "1.0.0",
+  "enabled": false,
+  "note": "示例包，默认关闭。改成 enabled=true 即可加载。items 里加商品即可扩展菜单，格式同 config.items。id 与内置或别的包重复时会覆盖同 id 的那个（按文件名排序，后加载覆盖先加载）。",
+  "items": [
+    {
+      "id": "building",
+      "name": "海景big房",
+      "price": 9999,
+      "desc": "给她买栋面朝大海的房子，她嘴上说浪费，心里甜得不行",
+      "effect": { "treat": true },
+      "fail_hint": "买不起"
+    }
+  ]
+}

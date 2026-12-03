@@ -1,0 +1,62 @@
+{
+  "name": "fish-economy",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "鲸币经济/养成系统（Node / 桌面版 DSH）：领工资、发零花、买饭、借钱、免债、一键投喂、商品扩展包。核心平台无关，性格由宿主角色自己决定；DSH 适配层随包提供。",
+  "main": "./index.js",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "economy",
+    "鲸币",
+    "养成"
+  ],
+  "author": "阿鲸",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./worldview.md": "./worldview.md",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "tools.mjs",
+    "ledger.mjs",
+    "identity.mjs",
+    "goods.mjs",
+    "console.mjs",
+    "worldview.md",
+    "config.json",
+    "README.md",
+    "使用手册.md",
+    "给主人的项目说明.md",
+    "扩展包指南.md",
+    "ledger.schema.md",
+    "tools.contract.md",
+    "economy.example.json",
+    "cordis.patch.yml",
+    "adapters/",
+    "goods/"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  }
+}

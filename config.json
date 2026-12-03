@@ -1,0 +1,115 @@
+{
+  "$schema": "config.schema.json",
+  "version": 1,
+  "comment": "经济参数契约。所有数值已由主人拍板定稿（2026-11-25），运行时只读，中途不许改。",
+  "currency": "鲸币",
+  "names": {
+    "owner": "主人",
+    "fish": "小鱼",
+    "note": "对外称呼：模型注入文本、播报里的'主人''小鱼'自动换成这里填的词。只改称呼，不改账本/工具名/身份。默认'主人''小鱼'。"
+  },
+  "broadcast": {
+    "enabled": true,
+    "buy_text": "小鱼 购买了 {label}",
+    "treat_text": "主人请客了 {label}",
+    "fish_treat_text": "小鱼请主人喝了 {label}",
+    "buy_fail_text": "{name} 想买 {label}，但钱不够没买成",
+    "treat_fail_text": "{name} 想请客 {label}，但钱不够没请成",
+    "fish_treat_fail_text": "{name} 想请主人 {label}，但钱不够没请成",
+    "sendApi": "http://127.0.0.1:3016",
+    "token": "a85b888f57634e499e648469e10b63ea",
+    "ownerId": "3494346061",
+    "note": "购买播报：buy/treat/fish_treat 成功或失败都由适配层发一条中立播报（不进模型上下文）；成功用 *_text，失败用 *_fail_text，{name} 走称呼替换。enabled 默认开。sendApi=OneBot HTTP 地址（如 http://127.0.0.1:3016），ownerId=主人QQ；两者都填了适配层才会注入发送回调，否则只记账不播报。不喜欢的把 enabled 改 false。"
+  },
+  "wallets": {
+    "owners": [
+      "human",
+      "fish_xiaoyu"
+    ],
+    "note": "第一版只两项；扩三钱包时把 fish_ajing 加进 owners。鱼只能收，不能自己写余额。"
+  },
+  "identity": {
+    "human_ids": [
+      "3494346061"
+    ],
+    "fish_ids": {
+      "3349916856": "fish_xiaoyu"
+    },
+    "note": "平台用户ID → 钱包角色的映射（可移植关键）。human_ids=哪些ID算主人；fish_ids=哪条鱼对应哪个钱包。别家改这两行就能认自己的主人和鱼，不用碰代码。钱包 key 内部稳定用 human/fish_xiaoyu。"
+  },
+  "income": {
+    "salary_per_day": 100,
+    "salary_cycle": "daily",
+    "salary_mode": "manual",
+    "pocket_per_day": 30,
+    "pocket_times_per_day": 1,
+    "pocket_mode": "manual",
+    "rest_days": [
+      0,
+      6
+    ],
+    "rest_pocket_also": true,
+    "meals": [
+      {
+        "id": "lunch",
+        "name": "午饭",
+        "start": "12:00",
+        "end": "13:00"
+      },
+      {
+        "id": "dinner",
+        "name": "晚饭",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "note": "工资=主人每天进100鲸币；零花钱=每天30鲸币。salary_mode/pocket_mode: auto=定时器发 / manual=工具手动。rest_days=休息日(0周日6周六,北京时区)不发工资；rest_pocket_also=true休息日零花钱照发。meals=饭点窗口(北京时区)，每个窗口内随机挑一次触发 meal_tick 让鱼自己决定吃不吃；何时调用由平台适配层负责，包本身不主动唤醒。"
+  },
+  "limits": {
+    "poor_threshold": 10,
+    "borrow_cap_days": 3,
+    "overdue_lock_days": 3,
+    "note": "余额低于10挂穷 / 借款上限=未来3天零花钱(90) / 借款逾期3天锁消费。无攒钱上限——鱼可一直攒钱买奢侈品/豪华服务。数值定稿。"
+  },
+  "items": [
+    {
+      "id": "rice",
+      "name": "大白饭",
+      "price": 12,
+      "desc": "热乎乎一大碗，朴实管饱，最踏实的主食",
+      "effect": {
+        "feed": true
+      },
+      "fail_hint": "没吃上"
+    }
+  ],
+  "_items_guide": "商品表：加一行就是一个新商品。id=英文标识(buy的item_id)，name=中文名，price=价格，desc=商品描述(让鱼知道这是啥、啥感受)，effect=效果标记，fail_hint=钱不够时的说法(可选)。选项维度：variants(第一维度)、temperature(第二维度)，值是『选项名:描述』映射(如 特辣:辣到冒汗)，也兼容纯字符串数组(无描述)。各维度独立必选、自由排列组合，账本记『买:名字(维度1值,维度2值)』。描述要口语带感受，鱼据此选自己馋哪个；价格和说法全是主人的自由，不受现实约束。",
+  "privacy": {
+    "fish_wallet_open_to_human": false,
+    "note": "主人能否通过 wallet_overview 查小鱼钱包。false=小鱼藏私房钱（默认），true=主人可见。balance 工具无论如何都只能查自己；这是主人专属总览里对小鱼钱包的可见性。"
+  },
+  "debug": {
+    "enabled": false,
+    "note": "隐藏调试台（单机作弊码）：默认关。开了也只走主人手敲命令/CLI，绝不注册成 LLM 工具、模型看不见碰不到。加钱留痕 reason=调试:注资。发布给别人时保持 false。"
+  },
+  "treat": {
+    "enabled": true,
+    "allowed_actor_ids": [],
+    "group_wallet_prefix": "gw_",
+    "log_reason_prefix": "请客:",
+    "note": "一键投喂（treat）：付款方出鲸币、小鱼收到实物（钱不进鱼钱包），与小鱼自己 buy 对称。当前 allowed_actor_ids 为空=只有主人能投喂；将来群友创建钱包后把他们的平台ID填进这个数组即可开放，无需改代码。群友钱包 key = group_wallet_prefix + 平台ID。"
+  },
+  "debt": {
+    "direction": "fish_borrows_from_human_only",
+    "forgive_button": "human_manual",
+    "forgive_effect": "reset_state_keep_ledger",
+    "note": "鱼→主人自由借贷不成立（鱼没收入=死账）。鱼借钱=预支未来零花钱；免债由主人手动按，效果是状态复位：欠款清零、逾期锁解除、借款额度回满(90)，但流水永久留痕。"
+  },
+  "ledger": {
+    "file": "{DSH_HOME}/economy.json",
+    "append_only": true,
+    "settle_mode": "integer_units",
+    "scale": 1000000,
+    "note": "账本路径模板（可移植关键）：支持 {DSH_HOME} 占位符（替换成宿主数据目录），也可写绝对路径或 ./相对包目录。没有 D 盘就改成自己的路径，例如 /home/user/economy.json 或 ~/.dsh/economy.json。优先级：环境变量 FISH_ECONOMY_LEDGER > 本字段 > {DSH_HOME}/economy.json > 包目录。借鉴 dsh-whale-widget/accounting.mjs：整数最小单位记账防浮点误差，流水只追加不覆盖。"
+  }
+}

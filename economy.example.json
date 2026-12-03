@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "wallets": {
+    "human": { "balance": 0 },
+    "fish_xiaoyu": { "balance": 0 }
+  },
+  "ledger": []
+}
